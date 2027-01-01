@@ -1,0 +1,74 @@
+{
+  "schema": "channel-increment-ledger/1",
+  "operator_version": "1.1.0",
+  "decision": "BOUNDED_TEST",
+  "reason_codes": [
+    "NET_INTERVAL_CROSSES_DECISION_THRESHOLD"
+  ],
+  "arms": {
+    "control": {
+      "units": 25,
+      "orders": 1,
+      "paid_cents": 3000,
+      "refund_cents": 400,
+      "tax_cents": 200,
+      "cogs_cents": 1400,
+      "shipping_cents": 400,
+      "fees_cents": 100,
+      "contribution_cents": 500,
+      "spend_cents": 200,
+      "net_cents": 300,
+      "net_per_unit_cents": {
+        "num": 12,
+        "den": 1
+      },
+      "orders_per_unit": {
+        "num": 1,
+        "den": 25
+      }
+    },
+    "treatment": {
+      "units": 40,
+      "orders": 2,
+      "paid_cents": 4200,
+      "refund_cents": 500,
+      "tax_cents": 400,
+      "cogs_cents": 1400,
+      "shipping_cents": 500,
+      "fees_cents": 200,
+      "contribution_cents": 1200,
+      "spend_cents": 700,
+      "net_cents": 500,
+      "net_per_unit_cents": {
+        "num": 25,
+        "den": 2
+      },
+      "orders_per_unit": {
+        "num": 1,
+        "den": 20
+      }
+    }
+  },
+  "descriptive_delta_cents": {
+    "num": 20,
+    "den": 1
+  },
+  "interval_net_cents": {
+    "low": -100,
+    "high": 150,
+    "origin": "external_review_attestation_not_derived_here"
+  },
+  "audit": {
+    "order_input_rows": 3,
+    "spend_input_rows": 2,
+    "order_duplicates": 0,
+    "spend_duplicates": 0,
+    "order_out_of_window": 0,
+    "spend_out_of_window": 0
+  },
+  "extension_allowed": false,
+  "action_taken": false,
+  "execution_authorized": false,
+  "currency": "EUR",
+  "formula": "treatment_net_minus_control_net_times_treatment_units_over_control_units"
+}

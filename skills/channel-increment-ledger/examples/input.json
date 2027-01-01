@@ -1,0 +1,84 @@
+{
+  "config": {
+    "currency": "EUR",
+    "start": "2026-12-01",
+    "end": "2026-12-03",
+    "as_of": "2027-01-10",
+    "return_days": 28,
+    "control_units": 25,
+    "treatment_units": 40,
+    "required_surplus_cents": 100,
+    "extension_cap_cents": 300,
+    "proposed_test_spend_cents": 250,
+    "orders_complete": true,
+    "spend_complete": true,
+    "variable_costs_complete": true,
+    "spend_disjoint": true,
+    "control_validated": true,
+    "incremental_net_bound_cents": {
+      "low": -100,
+      "high": 150
+    },
+    "bound_method": "Synthetic illustration with externally given comparison interval"
+  },
+  "orders": [
+    {
+      "order_id": "a",
+      "arm": "control",
+      "sku": "alpha",
+      "currency": "EUR",
+      "sale_date": "2026-12-02",
+      "observed_until": "2027-01-10",
+      "paid_cents": 3000,
+      "net_refund_cents": 400,
+      "tax_cents": 200,
+      "cogs_cents": 1400,
+      "shipping_cents": 400,
+      "fees_cents": 100
+    },
+    {
+      "order_id": "b",
+      "arm": "treatment",
+      "sku": "beta",
+      "currency": "EUR",
+      "sale_date": "2026-12-02",
+      "observed_until": "2027-01-10",
+      "paid_cents": 3200,
+      "net_refund_cents": 500,
+      "tax_cents": 200,
+      "cogs_cents": 1100,
+      "shipping_cents": 300,
+      "fees_cents": 100
+    },
+    {
+      "order_id": "c",
+      "arm": "treatment",
+      "sku": "alpha",
+      "currency": "EUR",
+      "sale_date": "2026-12-02",
+      "observed_until": "2027-01-10",
+      "paid_cents": 1000,
+      "net_refund_cents": 0,
+      "tax_cents": 200,
+      "cogs_cents": 300,
+      "shipping_cents": 200,
+      "fees_cents": 100
+    }
+  ],
+  "spend": [
+    {
+      "id": "x",
+      "arm": "control",
+      "date": "2026-12-02",
+      "currency": "EUR",
+      "cents": 200
+    },
+    {
+      "id": "y",
+      "arm": "treatment",
+      "date": "2026-12-02",
+      "currency": "EUR",
+      "cents": 700
+    }
+  ]
+}
